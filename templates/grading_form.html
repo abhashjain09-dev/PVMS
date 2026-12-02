@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}<h1>Grading - {{ p.title }}</h1>
+{% if done %}<div class="card"><p>Your evaluation was submitted on {{ done.submitted_at.replace('T',' ') }} and is permanently locked.</p><p><b>Total: {{ '%g' % done.total }} / {{ '%g' % done.max_total }}</b></p>
+<p class="mut">{{ done.comments }}</p></div>
+{% else %}<div class="card"><form method="post">{{ csrf() }}<table><tr><th>Criterion</th><th>Max</th><th>Marks</th></tr>
+{% for r in rubric %}<tr><td>{{ r.criterion }}</td><td>{{ '%g' % r.max_marks }}</td><td><input type="number" step="0.5" min="0" max="{{ r.max_marks }}" name="r_{{ r.rubric_id }}" value="{{ f.get('r_' ~ r.rubric_id, '') }}"></td></tr>{% endfor %}</table>
+<label>Comments</label><textarea name="comments">{{ f.get('comments','') }}</textarea><button class="btn">Submit &amp; lock</button></form></div>{% endif %}{% endblock %}

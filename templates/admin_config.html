@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}<h1>Configuration</h1>
+<div class="card"><h2>System settings</h2><form method="post">{{ csrf() }}<input type="hidden" name="kind" value="settings"><div class="row">
+<div><label>Max team size</label><input name="max_team_size" value="{{ s.max_team_size }}"></div><div><label>Max upload size (MB)</label><input name="max_file_mb" value="{{ s.max_file_mb }}"></div>
+<div><label>Internal marks weight (%)</label><input name="internal_weight" value="{{ s.internal_weight }}"></div></div><button class="btn">Save</button></form></div>
+<div class="card"><h2>Submission deadlines</h2><form method="post">{{ csrf() }}<input type="hidden" name="kind" value="deadlines"><div class="row">
+{% for p in phases %}<div><label>{{ p.phase }} (YYYY-MM-DDTHH:MM)</label><input name="dl_{{ p.phase }}" value="{{ p.deadline or '' }}"></div>{% endfor %}</div><button class="btn">Save</button></form></div>
+<div class="card"><h2>Evaluation rubric</h2><form method="post">{{ csrf() }}<input type="hidden" name="kind" value="rubric"><table><tr><th>Criterion</th><th>Max marks</th></tr>
+{% for r in rubric %}<tr><td><input name="crit" value="{{ r.criterion }}"></td><td><input name="max" value="{{ '%g' % r.max_marks }}"></td></tr>{% endfor %}
+<tr><td><input name="crit" placeholder="New criterion (optional)"></td><td><input name="max" value="10"></td></tr></table><button class="btn">Save rubric</button></form></div>{% endblock %}

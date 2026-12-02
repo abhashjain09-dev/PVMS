@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}<h1>{{ 'Revise proposal' if p else 'Team & project registration' }}</h1>
+{% if p and p.status!='Revise' %}<div class="card"><p>Your project <b>{{ p.title }}</b> is already registered (status: {{ p.status }}).</p></div>
+{% else %}<div class="card"><form method="post">{{ csrf() }}
+<label>Project title</label><input name="title" value="{{ f.get('title') or (p.title if p) or '' }}" required>
+<label>Tech stack</label><input name="tech_stack" value="{{ f.get('tech_stack') or (p.tech_stack if p) or '' }}" required>
+<label>Abstract</label><textarea name="abstract" required>{{ f.get('abstract') or (p.abstract if p) or '' }}</textarea>
+{% if not p %}<label>Other team member student IDs (comma separated; you are added automatically; max team size {{ max_team }})</label><input name="members" value="{{ f.get('members','') }}">
+<label>Internal guide</label><select name="guide_id">{% for g in guides %}<option value="{{ g.user_id }}" {{ 'selected' if f.get('guide_id')==g.user_id }}>{{ g.name }} ({{ g.user_id }})</option>{% endfor %}</select>{% endif %}
+<button class="btn">{{ 'Resubmit' if p else 'Submit proposal' }}</button></form></div>{% endif %}{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}<h1>Final grade sheets</h1><div class="card"><form method="post">{{ csrf() }}<div class="row">
+<div><label>Batch year</label><input name="batch_year" list="b" required><datalist id="b">{% for o in opts %}<option value="{{ o.batch_year }}">{% endfor %}</datalist></div>
+<div><label>Department</label><input name="department" list="d" value="CSE" required><datalist id="d">{% for o in opts %}<option value="{{ o.department }}">{% endfor %}</datalist></div>
+<div><label>Format</label><select name="format"><option value="pdf">PDF</option><option value="xlsx">Excel</option></select></div></div><button class="btn">Generate &amp; download</button></form></div>{% endblock %}

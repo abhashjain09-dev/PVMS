@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}<h1>Viva scheduling</h1>
+<div class="card"><h2>Auto-generate conflict-free timetable ({{ unscheduled|length }} project(s) awaiting a slot)</h2><form method="post">{{ csrf() }}<input type="hidden" name="action" value="auto"><div class="row">
+<div><label>Start date</label><input type="date" name="start" value="{{ f.get('start','') }}" required></div><div><label>End date</label><input type="date" name="end" value="{{ f.get('end','') }}" required></div>
+<div><label>Time slots</label><input name="slots" value="{{ f.get('slots', slots) }}"></div><div><label>Lab room IDs</label><input name="labs" value="{{ f.get('labs', labs) }}"></div></div>
+<label class="chk"><input type="checkbox" name="skip_weekends" checked>Skip weekends</label><br><button class="btn">Generate</button></form></div>
+<div class="card"><h2>Manual allocation</h2><form method="post">{{ csrf() }}<input type="hidden" name="action" value="manual"><div class="row">
+<div><label>Project</label><select name="project_id">{% for p in unscheduled %}<option value="{{ p.project_id }}">{{ p.title }}</option>{% endfor %}</select></div>
+<div><label>External examiner</label><select name="external_id">{% for e in externals %}<option value="{{ e.user_id }}">{{ e.name }}</option>{% endfor %}</select></div>
+<div><label>Date</label><input type="date" name="date" required></div><div><label>Slot</label><input name="slot" placeholder="10:00-10:30" required></div><div><label>Lab</label><input name="lab" placeholder="LAB-1" required></div></div><button class="btn">Allocate</button></form></div>
+<div class="card"><h2>Timetable</h2><table><tr><th>Date</th><th>Slot</th><th>Lab</th><th>Project</th><th>Internal</th><th>External</th></tr>
+{% for v in timetable %}<tr><td>{{ v.slot_date }}</td><td>{{ v.slot }}</td><td>{{ v.lab_id }}</td><td>{{ v.title }}</td><td>{{ v.iname }}</td><td>{{ v.ename }}</td></tr>{% else %}<tr><td colspan="6" class="mut">No vivas scheduled.</td></tr>{% endfor %}</table>
+<a class="btn sm" href="{{ url_for('schedule_ics') }}">Export all (.ics)</a>
+<form method="post" class="inline">{{ csrf() }}<input type="hidden" name="action" value="clear"><button class="btn sm sec">Clear unevaluated slots</button></form></div>{% endblock %}

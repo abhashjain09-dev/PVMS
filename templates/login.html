@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}Login{% endblock %}{% block content %}
+<div class="card login"><h1>Sign in</h1>
+<form method="post">{{ csrf() }}
+<label>User ID</label><input name="user_id" required autofocus>
+<label>Password</label><input type="password" name="password" required>
+<label>Role</label><select name="role"><option value="student">Student</option><option value="faculty">Faculty (Internal Guide)</option><option value="external">External Examiner</option><option value="admin">Admin</option></select>
+<button class="btn">Login</button></form>
+<p class="mut">Demo: admin/admin123 &middot; F001, X001, S2601 / pass123</p></div>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}<h1>Student Dashboard</h1>
+{% if not p %}<div class="card"><p>You have not registered a project yet.</p><a class="btn" href="{{ url_for('register_project') }}">Register team &amp; project</a></div>
+{% else %}<div class="card"><h2>{{ p.title }} <span class="tag {{ p.status }}">{{ p.status }}</span></h2>
+<p><b>Tech stack:</b> {{ p.tech_stack }}<br><b>Internal guide:</b> {{ guide }}<br><b>Team:</b> {% for t in team %}{{ t.user_id }} {{ t.name }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+<p>{{ p.abstract }}</p>{% if p.feedback %}<p><b>Guide feedback:</b> {{ p.feedback }}</p>{% endif %}
+{% if p.status=='Revise' %}<a class="btn" href="{{ url_for('register_project') }}">Revise &amp; resubmit</a>{% endif %}</div>
+{% if slot %}<div class="card"><h2>Viva schedule</h2><p>{{ slot.slot_date }} at {{ slot.slot }}, room {{ slot.lab_id }}.</p><a class="btn sm" href="{{ url_for('schedule_ics') }}">Download calendar invite</a></div>{% endif %}
+{% if result %}<div class="card"><h2>Final result</h2><p>Final score: <b>{{ result.final_score }}</b> / 100 &middot; Grade: <b>{{ result.grade }}</b></p>
+{% for c in comments %}<p class="mut">{{ c.evaluator_type|capitalize }} examiner: {{ c.comments }}</p>{% endfor %}</div>{% endif %}{% endif %}{% endblock %}

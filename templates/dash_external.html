@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}<h1>Assigned vivas</h1>
+{% for p in rows %}<div class="card"><h2>{{ p.title }} <span class="tag {{ p.status }}">{{ p.status }}</span></h2><p><b>{{ p.slot_date }}</b> at {{ p.slot }} &middot; {{ p.lab_id }}</p>
+<p class="mut">Team: {{ team_ids(p.project_id)|join(', ') }} &middot; {{ p.tech_stack }}</p><p>{{ p.abstract }}</p><a class="btn sm" href="{{ url_for('grading_form', pid=p.project_id) }}">Open grading sheet</a></div>
+{% else %}<div class="card"><p class="mut">No vivas assigned yet.</p></div>{% endfor %}
+<a class="btn sec" href="{{ url_for('schedule_ics') }}">Download all invites (.ics)</a>{% endblock %}

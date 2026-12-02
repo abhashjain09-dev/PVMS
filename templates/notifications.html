@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block content %}<h1>Notifications</h1><div class="card">
+{% for r in rows %}<p><span class="mut">{{ r.created_at.replace('T',' ') }}</span><br>{{ r.message }}</p>{% else %}<p class="mut">No notifications.</p>{% endfor %}</div>{% endblock %}

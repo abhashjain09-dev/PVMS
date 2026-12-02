@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}<h1>Proposal assessment</h1>
+{% for p in pending %}<div class="card"><h2>{{ p.title }} <span class="tag Pending">Pending</span></h2><p class="mut">Team: {{ team_ids(p.project_id)|join(', ') }} &middot; {{ p.tech_stack }}</p><p>{{ p.abstract }}</p>
+<form method="post" action="{{ url_for('assess', pid=p.project_id) }}">{{ csrf() }}<div class="row"><div><label>Decision</label><select name="decision"><option>Accept</option><option>Revise</option><option>Reject</option></select></div>
+<div><label>Feedback (required for rejection)</label><input name="feedback"></div></div><button class="btn">Save assessment</button></form></div>
+{% else %}<div class="card"><p class="mut">No proposals awaiting assessment.</p></div>{% endfor %}
+<h1>My projects</h1><div class="card"><table><tr><th>Project</th><th>Status</th><th>Viva</th></tr>
+{% for p in mine %}<tr><td>{{ p.title }}</td><td><span class="tag {{ p.status }}">{{ p.status }}</span></td><td>{% if p.slot_date %}{{ p.slot_date }} {{ p.slot }} ({{ p.lab_id }}){% else %}-{% endif %}</td></tr>{% else %}<tr><td colspan="3" class="mut">None.</td></tr>{% endfor %}</table></div>{% endblock %}

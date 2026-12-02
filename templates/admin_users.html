@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}<h1>User management</h1><div class="card"><h2>Add user</h2><form method="post">{{ csrf() }}<input type="hidden" name="action" value="add">
+<div class="row"><div><label>User ID</label><input name="user_id" required></div><div><label>Name</label><input name="name" required></div>
+<div><label>Role</label><select name="role"><option>student</option><option>faculty</option><option>external</option><option>admin</option></select></div>
+<div><label>Password</label><input type="password" name="password" required></div><div><label>Department</label><input name="department"></div><div><label>Batch year</label><input name="batch_year"></div></div><button class="btn">Create</button></form></div>
+<div class="card"><table><tr><th>ID</th><th>Name</th><th>Role</th><th>Dept</th><th>Batch</th><th>Active</th><th></th></tr>
+{% for u in users %}<tr><td>{{ u.user_id }}</td><td>{{ u.name }}</td><td>{{ u.role }}</td><td>{{ u.department or '' }}</td><td>{{ u.batch_year or '' }}</td><td>{{ 'Yes' if u.active else 'No' }}</td>
+<td><form method="post" class="inline">{{ csrf() }}<input type="hidden" name="action" value="toggle"><input type="hidden" name="user_id" value="{{ u.user_id }}"><button class="btn sm sec">{{ 'Disable' if u.active else 'Enable' }}</button></form></td></tr>{% endfor %}</table></div>{% endblock %}
